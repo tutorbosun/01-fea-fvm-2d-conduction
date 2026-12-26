@@ -1,0 +1,4 @@
+openfoam/mesh_*/
+openfoam/baseCase/dynamicCode/
+__pycache__/
+*.pyc

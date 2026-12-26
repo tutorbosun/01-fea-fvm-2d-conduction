@@ -1,0 +1,51 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+
+dimensions      [0 0 0 1 0 0 0];
+internalField   uniform 273.15;
+
+boundaryField
+{
+    left
+    {
+        type            fixedValue;
+        value           uniform 273.15;
+    }
+    right
+    {
+        type            fixedValue;
+        value           uniform 273.15;
+    }
+    bottom
+    {
+        type            fixedValue;
+        value           uniform 273.15;
+    }
+    top
+    {
+        type            codedFixedValue;
+        value           uniform 273.15;
+        name            sineTopTemp;
+        code
+        #{
+            const fvPatch& boundaryPatch = patch();
+            const vectorField& Cf = boundaryPatch.Cf();
+            scalarField& field = *this;
+            const scalar pi = Foam::constant::mathematical::pi;
+            forAll(Cf, faceI)
+            {
+                const scalar x = Cf[faceI].x();
+                field[faceI] = 273.15 + 100.0 * Foam::sin(pi * x);
+            }
+        #};
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}
