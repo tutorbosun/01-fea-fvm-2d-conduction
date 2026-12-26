@@ -19,3 +19,13 @@ At the plate center $(0.5, 0.5)\text{ m}$, $T_{\text{exact}} = 293.076841\text{ 
 Observed order of accuracy across the three grids: **$p = 2.1344$** (second-order spatial discretization confirmed after eliminating initial pseudo-time transient residual by advancing to $\text{Fo} = 2.0$).
 
 ![Grid convergence plot](verification/grid_convergence.png)
+
+## Cross-Solver Verification: OpenFOAM (FVM) vs. SimScale (FEA)
+
+| Solver | Method | $T_{\text{center}}$ [K] | $\|T - T_{\text{exact}}\|$ [K] |
+| :--- | :--- | :---: | :---: |
+| Analytical Fourier series | Exact | 293.076841 | 0 |
+| OpenFOAM 12 (`laplacianFoam`, $80 \times 80$) | FVM | 293.076687 | $1.534 \times 10^{-4}$ |
+| SimScale Heat Transfer (Code_Aster) | FEA | 293.075 | $1.841 \times 10^{-3}$ |
+
+![SimScale FEA temperature contour](simscale/contour_T.png)
